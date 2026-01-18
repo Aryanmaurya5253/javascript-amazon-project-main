@@ -1,37 +1,8 @@
-const products = [
-  {
-    image: "images/products/athletic-cotton-socks-6-pairs.jpg",
-    // always save the items in syrings
-    name: "Black and Gray Athletic Cotton Socks - 6 Pairs",
-    ratting: {
-      stars: 4.5,
-      count: 87,
-    },
-    price: 1090,
-  },
-  {
-    image: "images/products/intermediate-composite-basketball.jpg",
-    name: "Intermediate Size Basketball",
-    ratting: {
-      stars: 4.0,
-      count: 127,
-    },
-    price: 1299,
-  },
-  {
-    image: "images/products/adults-plain-cotton-tshirt-2-pack-teal.jpg",
-    name: "Adults Plain Cotton T-Shirt 2-Pack - Teal",
-    ratting: {
-      stars: 4,
-      count: 256,
-    },
-    price: 899,
-  },
-];
+
 
 let productsHTML = "";
 
-products.forEach((product) => {
+product.forEach((product) => {
   productsHTML += `<div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -44,9 +15,9 @@ products.forEach((product) => {
 
           <div class="product-rating-container">
             <img class="product-rating-stars"
-              src="images/ratings/rating-${product.ratting.stars * 10}.png">
+              src="images/ratings/rating-${product.rating.stars * 10}.png">
             <div class="product-rating-count link-primary">
-              ${product.ratting.count}
+              ${product.rating.count}
             </div>
           </div>
 
