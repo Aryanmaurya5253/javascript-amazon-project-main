@@ -1,5 +1,3 @@
-
-
 let productsHTML = "";
 
 product.forEach((product) => {
@@ -47,7 +45,9 @@ product.forEach((product) => {
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary">
+          <button class="add-to-cart-button button-primary  js-add-to-cart-button"
+          data-product-id="${product.id}">
+          
             Add to Cart
           </button>
         </div>`;
@@ -55,3 +55,31 @@ product.forEach((product) => {
 });
 
 document.querySelector(".js-products-grid").innerHTML = productsHTML;
+document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
+  button.addEventListener("click", () => {
+    //  data attribute to get the index of the product
+    const productId = button.dataset.productId;
+
+    let matchingItem;
+
+    cart.forEach((item) => {
+      if (item.productId === productId) {
+        matchingItem = item;
+      }
+    });
+    if (matchingItem) {
+      matchingItem.quantity += 1;
+    } else {
+      cart.push({
+        productId: productId,
+        quantity: 1,
+      });
+    }
+
+    console.log(cart);
+  });
+});
+
+// data-product-name="${product.name}
+// data attribute is just an html attribute name on the left and the value on the right
+// we can use data attributes to store extra information on html elements
