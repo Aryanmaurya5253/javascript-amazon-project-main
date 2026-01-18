@@ -75,7 +75,18 @@ document.querySelectorAll(".js-add-to-cart-button").forEach((button) => {
         quantity: 1,
       });
     }
+     
+    let cartQunatity = 0;
 
+
+    cart.forEach((item)=>{
+      cartQunatity += item.quantity;  
+    });
+
+    // by this we change the cart quantity in the html.
+    document.querySelector(".js-cart-quantity").innerText = cartQunatity;
+
+    console.log(cartQunatity);
     console.log(cart);
   });
 });
